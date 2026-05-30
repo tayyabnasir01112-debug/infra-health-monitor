@@ -1,0 +1,8 @@
+__pycache__/
+*.pyc
+.env
+logs/
+dashboard/
+*.log
+.pytest_cache/
+.coverage

@@ -1,0 +1,32 @@
+settings:
+  interval_seconds: 60
+  alert_on_recovery: true
+  log_file: logs/metrics.jsonl
+  dashboard_file: dashboard/index.html
+  slack_webhook: ""  # Set your Slack webhook URL here
+
+monitors:
+  - name: "Google"
+    type: url
+    url: "https://www.google.com"
+    expected_status: 200
+    timeout_seconds: 10
+    alert_if_slower_than_ms: 3000
+
+  - name: "GitHub API"
+    type: url
+    url: "https://api.github.com"
+    expected_status: 200
+    timeout_seconds: 10
+
+  - name: "Cloudflare DNS"
+    type: port
+    host: "1.1.1.1"
+    port: 53
+    timeout_seconds: 5
+
+  - name: "HTTPS Port Check"
+    type: port
+    host: "www.google.com"
+    port: 443
+    timeout_seconds: 5
